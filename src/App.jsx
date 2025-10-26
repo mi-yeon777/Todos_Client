@@ -12,6 +12,7 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "login", element: <Login /> },
       { path: "mgr", element: <Mgr /> },
+      { path: "ping", element: <div>OK</div> },
     ],
   },
 ]);

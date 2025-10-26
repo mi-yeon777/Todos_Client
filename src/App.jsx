@@ -1,13 +1,23 @@
-import "./App.css";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import GlobalLayout from "@/layouts/GlobalLayout";
+import Home from "@/pages/Home";
+import Login from "@/pages/Login";
+import Mgr from "@/pages/Mgr";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <GlobalLayout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: "login", element: <Login /> },
+      { path: "mgr", element: <Mgr /> },
+    ],
+  },
+]);
 
 function App() {
-  return (
-    <>
-      <div className="font-bold text-2xl">my todos</div>
-      <div>1. </div>
-      <div>2. </div>
-    </>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;

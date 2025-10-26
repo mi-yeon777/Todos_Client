@@ -42,6 +42,7 @@ export default function Todo() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ completed: !todo.completed }),
     });
+    console.log("handleToggle");
     if (!res.ok) return alert("업데이트 실패");
     const saved = await res.json();
     setTodos((prev) => prev.map((t) => (t.id === todo.id ? saved : t)));

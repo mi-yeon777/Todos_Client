@@ -6,9 +6,8 @@ export default function GlobalLayout() {
     <div className="flex flex-col min-h-dvh">
       <header className="border-b px-4 border-black py-4">
         <div className="flex space-x-4">
-          <Link to="/">Home</Link>
-          <Link to="/login">Login</Link>
-          <Link to="/mgr">Mgr</Link>
+          <Link to="/">Todo</Link>
+          <Link to="/todo-rq">TodoRQ</Link>
         </div>
       </header>
       <main className="p-4 grow">

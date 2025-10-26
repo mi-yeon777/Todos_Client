@@ -1,8 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import GlobalLayout from "@/layouts/GlobalLayout";
 import Todo from "@/pages/Todo";
-import Login from "@/pages/Login";
-import Mgr from "@/pages/Mgr";
+import TodoRQ from "@/pages/TodoRQ";
 
 const router = createBrowserRouter([
   {
@@ -10,8 +9,7 @@ const router = createBrowserRouter([
     element: <GlobalLayout />,
     children: [
       { index: true, element: <Todo /> },
-      { path: "login", element: <Login /> },
-      { path: "mgr", element: <Mgr /> },
+      { path: "togo-rq", element: <TodoRQ /> },
     ],
   },
 ]);

@@ -1,16 +1,21 @@
-# React + Vite
+# Vercel 배포 및 서버 연결
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Render에서 깃허브 레포의todo 서버파일 연동하고
 
-Currently, two official plugins are available:
+부트에러 확인(db가 연결 안되있기 때문 Aiven에서 연결해주자)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+# Aiven
 
-## React Compiler
+에서 mysql로 크리에이트 서비스해서 MYSQL_HOST, MYSQL_PORT, MYSQL_PASSWORD, MYSQL_CA_PEM 제공받은후
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+내 todo서버코드 .env에 넣어준다(ca_pem 파일도)
 
-## Expanding the ESLint configuration
+워크벤치에서 테이블 생성(todo서버코드의 변수id, title, completed에 맞춰)
+<img width="972" height="413" alt="image" src="https://github.com/user-attachments/assets/cd952b78-c8d8-401b-b62b-dcaef941bdcd" />
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+렌더에서 연결한 프로젝트 도메인화면 접속 /api/todos 입력하면 데이터 조회 
+
+# Vercel
+todos 클라이언트 .env에 render에서 발급받은 서버url 복붙
+
+도매인 접속(내 컴의 서버를 npm run dev한 상태라면 데이터 정상조회) 화면 조회

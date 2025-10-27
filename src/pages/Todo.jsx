@@ -71,39 +71,33 @@ export default function Todo() {
   };
 
   return (
-    <div style={{ maxWidth: 520, margin: "24px auto" }}>
-      <h2>Todo</h2>
+    <div className="mx-auto mt-8 max-w-xl p-4">
+      <h2 className="mb-4 text-xl font-semibold">Todo (fetch)</h2>
 
-      <form
-        onSubmit={handleAdd}
-        style={{ display: "flex", gap: 8, marginBottom: 16 }}
-      >
+      <form onSubmit={handleAdd} className="mb-4 flex gap-2">
         <input
+          className="flex-1 min-w-0  rounded-md border border-stone-300 px-2 py-2 outline-none focus:ring"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="할 일 입력"
-          style={{ flex: 1, padding: 8 }}
         />
-        <button type="submit">추가</button>
+        <button
+          type="submit"
+          className="rounded-md border border-stone-900 bg-stone-900 w-[80px] text-center py-2 text-white"
+        >
+          추가
+        </button>
       </form>
 
-      <ul style={{ padding: 0, listStyle: "none", display: "grid", gap: 8 }}>
+      <ul>
         {todos.map((todo) => (
-          <li
-            key={todo.id}
-            style={{ display: "flex", gap: 8, alignItems: "center" }}
-          >
+          <li key={todo.id} className="flex py-2 gap-2">
             <input
               type="checkbox"
               checked={!!todo.completed}
               onChange={() => handleToggle(todo)}
             />
-            <span
-              style={{
-                flex: 1,
-                textDecoration: todo.completed ? "line-through" : "none",
-              }}
-            >
+            <span className={`grow ${todo.completed ? "line-through" : ""}`}>
               {todo.title}
             </span>
             <button onClick={() => handleEdit(todo)}>수정</button>

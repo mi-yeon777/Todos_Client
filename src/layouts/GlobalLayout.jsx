@@ -10,7 +10,7 @@ export default function GlobalLayout() {
           <Link to="/todo-rq">TodoRQ</Link>
         </div>
       </header>
-      <main className="p-4 grow">
+      <main className="grow">
         <Outlet />
       </main>
       <footer className="p-4 border-t border-black">footer</footer>

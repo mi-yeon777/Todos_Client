@@ -162,19 +162,19 @@ function Todo() {
   };
 
   return (
-    <div className="mx-auto mt-8 max-w-xl rounded-xl border border-stone-200 p-6">
+    <div className="mx-auto mt-8 max-w-xl p-4">
       <h2 className="mb-4 text-xl font-semibold">Todo (React Query)</h2>
 
       <form onSubmit={handleAdd} className="mb-4 flex gap-2">
         <input
-          className="flex-1 rounded-md border border-stone-300 px-3 py-2 outline-none focus:ring"
+          className="flex-1 min-w-0  rounded-md border border-stone-300 px-2 py-2 outline-none focus:ring"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="할 일 입력"
         />
         <button
           type="submit"
-          className="rounded-md border border-stone-900 bg-stone-900 px-4 py-2 text-white"
+          className="rounded-md border border-stone-900 bg-stone-900 w-[80px] text-center py-2 text-white"
         >
           추가
         </button>

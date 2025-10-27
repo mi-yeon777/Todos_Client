@@ -11,7 +11,6 @@ Render에서 깃허브 레포의todo 서버파일 연동하고
 내 todo서버코드 .env에 넣어준다(ca_pem 파일도)
 
 워크벤치에서 테이블 생성(todo서버코드의 변수id, title, completed에 맞춰)
-<img width="972" height="413" alt="image" src="https://github.com/user-attachments/assets/cd952b78-c8d8-401b-b62b-dcaef941bdcd" />
 
 렌더에서 연결한 프로젝트 도메인화면 접속 /api/todos 입력하면 데이터 조회 
 

@@ -87,8 +87,6 @@ export default function Todo() {
         <button type="submit">추가</button>
       </form>
 
-      <pre>{JSON.stringify(todos, null, 2)}</pre>
-
       <ul style={{ padding: 0, listStyle: "none", display: "grid", gap: 8 }}>
         {todos.map((todo) => (
           <li

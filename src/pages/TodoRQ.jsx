@@ -12,6 +12,7 @@ const API_BASE_URL =
   import.meta.env?.VITE_API_BASE_URL ?? "http://localhost:4000";
 
 const API = `${API_BASE_URL}/api/todos`;
+
 // ---- API 함수 ----
 const fetchTodos = async (signal) => {
   const res = await fetch(`${API}`, { signal });
@@ -80,7 +81,7 @@ function Todo() {
         createdAt: new Date().toISOString(),
       };
 
-      // ✅ 맨 위에 추가
+      // 맨 위에 추가
       const next = Array.isArray(prev)
         ? [optimisticItem, ...prev]
         : prev?.items

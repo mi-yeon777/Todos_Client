@@ -31,7 +31,7 @@ export default function Todo() {
     });
     if (!res.ok) return alert("추가 실패");
     const newItem = await res.json();
-    setTodos((prev) => [...prev, newItem]);
+    setTodos((prev) => [newItem, ...prev]);
     setTitle("");
   };
 

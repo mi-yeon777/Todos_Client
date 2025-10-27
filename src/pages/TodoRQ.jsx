@@ -71,21 +71,46 @@ function Todo() {
     onMutate: async (title) => {
       await qc.cancelQueries({ queryKey: ["todos"] });
       const prev = qc.getQueryData(["todos"]);
-      const optimistic = [
-        ...(prev ?? []),
-        { id: `tmp-${Date.now()}`, title, completed: false },
-      ];
-      qc.setQueryData(["todos"], optimistic);
+
+      const optimisticItem = {
+        id: `tmp-${Date.now()}`,
+        title,
+        completed: false,
+        // 서버 정렬 기준과 맞추기 위해 생성시각도 넣어두면 더 자연스러움
+        createdAt: new Date().toISOString(),
+      };
+
+      // ✅ 맨 위에 추가
+      const next = Array.isArray(prev)
+        ? [optimisticItem, ...prev]
+        : prev?.items
+        ? { ...prev, items: [optimisticItem, ...prev.items] }
+        : [optimisticItem];
+
+      qc.setQueryData(["todos"], next);
       return { prev };
     },
     onError: (_e, _vars, ctx) => {
       if (ctx?.prev) qc.setQueryData(["todos"], ctx.prev);
     },
     onSuccess: (saved) => {
-      qc.setQueryData(["todos"], (old = []) =>
-        old.map((t) => (String(t.id).startsWith("tmp-") ? saved : t))
-      );
+      // tmp-를 실제 저장값으로 교체(위치 유지)
+      qc.setQueryData(["todos"], (old) => {
+        if (Array.isArray(old)) {
+          return old.map((t) => (String(t.id).startsWith("tmp-") ? saved : t));
+        }
+        if (old?.items) {
+          return {
+            ...old,
+            items: old.items.map((t) =>
+              String(t.id).startsWith("tmp-") ? saved : t
+            ),
+          };
+        }
+        return old;
+      });
     },
+    // 선택: 굳이 즉시 리패치 안 해도 되면 주석 처리 가능
     onSettled: () => qc.invalidateQueries({ queryKey: ["todos"] }),
   });
 

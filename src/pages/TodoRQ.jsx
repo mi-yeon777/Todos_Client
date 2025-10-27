@@ -12,12 +12,14 @@ const API_BASE_URL =
   import.meta.env?.VITE_API_BASE_URL ?? "http://localhost:4000";
 
 const API = `${API_BASE_URL}/api/todos`;
-
 // ---- API 함수 ----
-const fetchTodos = async () => {
-  const res = await fetch(API, { cache: "no-store" });
+const fetchTodos = async (signal) => {
+  const res = await fetch(`${API}`, { signal });
   if (!res.ok) throw new Error("GET /api/todos 실패");
-  return res.json();
+  const data = await res.json();
+  // 백엔드가 { items, ... } 형태이므로 items 우선 사용
+  // 혹시 배열로 바뀌어도 호환
+  return Array.isArray(data) ? data : data.items || [];
 };
 
 const createTodo = async (payload) => {
@@ -32,7 +34,7 @@ const createTodo = async (payload) => {
 
 const updateTodo = async ({ id, patch }) => {
   const res = await fetch(`${API}/${id}`, {
-    method: "PATCH", // 서버가 PUT만 지원하면 "PUT"
+    method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(patch),
   });
@@ -43,7 +45,7 @@ const updateTodo = async ({ id, patch }) => {
 const deleteTodo = async (id) => {
   const res = await fetch(`${API}/${id}`, { method: "DELETE" });
   if (!res.ok) throw new Error("DELETE /api/todos 실패");
-  return true;
+  return true; // 204일 때도 true
 };
 
 // ---- 메인 화면 ----
@@ -52,6 +54,7 @@ function Todo() {
   const [title, setTitle] = useState("");
 
   // READ
+  // READ
   const {
     data: todos = [],
     isPending,
@@ -59,7 +62,7 @@ function Todo() {
     error,
   } = useQuery({
     queryKey: ["todos"],
-    queryFn: fetchTodos,
+    queryFn: ({ signal }) => fetchTodos(signal),
   });
 
   // CREATE (낙관적 업데이트)

@@ -9,7 +9,7 @@ const router = createBrowserRouter([
     element: <GlobalLayout />,
     children: [
       { index: true, element: <Todo /> },
-      { path: "togo-rq", element: <TodoRQ /> },
+      { path: "todo-rq", element: <TodoRQ /> },
     ],
   },
 ]);
